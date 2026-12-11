@@ -1,26 +1,40 @@
+<div align="center">
+
 # aosbar
+
+**Tiny Wayland layer-shell bar for Hyprland.**<br>
+The top bar of [Agent OS](https://github.com/abzu-studio/agent-os), on its own.
+
+[![Release](https://img.shields.io/github/v/release/abzu-studio/mini-releases-aosbar?label=release&color=3341c9&style=flat-square)](https://github.com/abzu-studio/mini-releases-aosbar/releases/latest)
+[![Signed](https://img.shields.io/badge/builds-signed-3341c9?style=flat-square)](https://github.com/abzu-studio/agent-os/blob/main/docs/supply-chain.md#tool-releases)
+[![Rust](https://img.shields.io/badge/rust-LTO-0c1117?style=flat-square)](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosbar)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0c1117?style=flat-square)](LICENSE)
+
+[Install](#install) · [Releases](https://github.com/abzu-studio/mini-releases-aosbar/releases) · [Agent OS](https://github.com/abzu-studio/agent-os) · [Issues](https://github.com/abzu-studio/agent-os/issues)
+
+</div>
 
 The Agent OS top bar for Hyprland.
 
 ![aosbar preview](preview.png)
 
 - **Centre:** your AI agent's spark, in its colour (Claude Code, Codex,
-  Gemini CLI or your own; see [aosagent](../aosagent)). Click or tap it to
+  Gemini CLI or your own; see [aosagent](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosagent)). Click or tap it to
   open the agent (`aosagent open`: its desktop app, else a terminal). Past a hairline,
   a thin tablet outline whose screen lights in the accent while the companion app
-  ([aospad](../aospad)) has a client connected (an inotify watch on
+  ([aospad](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aospad)) has a client connected (an inotify watch on
   `$XDG_RUNTIME_DIR/aospad`, no polling).
 - **Left:** workspaces. Click one to switch to it; hover one for a live
   preview of its windows (refreshed 4 times a second, only while hovering).
 - **Beside the spark:** how many agent sessions are at work, in the
   accent, or in yellow while one waits for a permission answer. Click it for
-  their cards in the notification center ([aoslive](../aoslive)).
+  their cards in the notification center ([aoslive](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aoslive)).
 - **Right:** the notification center's bell (an accent dot while something
   arrived since it was last opened; click it or press Super+N), 
   Both follow aoslive's state file, `$XDG_RUNTIME_DIR/aoslive`, through the
   same inotify watch as the companion marker: no polling. Then light/dark (a sun by day, a moon by night; click to flip it until
   the next scheduled switch, as Super+Shift+T does), the Bluetooth rune (lit while a device is connected, dim
-  while the radio is off; click it for [aosblue](../aosblue)), a fullscreen
+  while the radio is off; click it for [aosblue](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosblue)), a fullscreen
   toggle for the focused window, on a laptop the battery (its charge in
   percent; the accent while charging, yellow when low), and the clock. The rune follows BlueZ's
   signals on the system bus, with aosblue's small D-Bus client: no polling.
@@ -98,3 +112,23 @@ Then delete the aosbar block from `hyprland.lua`. Nothing else is touched.
   again).
 - Local time comes from `/etc/localtime` (or `$TZ`), including DST rules,
   without a date/time crate. Restart the bar after changing timezone.
+
+## Install
+
+In [Agent OS](https://github.com/abzu-studio/agent-os) it is already there. On its own, on any x86-64 Linux with
+a Wayland desktop: download the latest release, check its signature against
+the Agent OS release key, and put it on your `PATH`.
+
+```sh
+u=https://github.com/abzu-studio/mini-releases-aosbar/releases/latest/download
+curl -fLO $u/aosbar-x86_64.tar.gz -fLO $u/SHA256SUMS -fLO $u/SHA256SUMS.sig
+curl -fLo release-signers https://raw.githubusercontent.com/abzu-studio/agent-os/main/.github/release-signers
+ssh-keygen -Y verify -f release-signers -I release@agent-os -n file -s SHA256SUMS.sig < SHA256SUMS && sha256sum -c SHA256SUMS
+tar xf aosbar-x86_64.tar.gz && install -Dm755 -t ~/.local/bin aosbar/aosbar
+```
+
+## Source
+
+This repository is a read-only mirror of
+[`tools/crates/aosbar`](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosbar), updated on every change
+to it. Issues, ideas and pull requests go to [Agent OS](https://github.com/abzu-studio/agent-os).
